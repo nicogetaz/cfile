@@ -154,16 +154,21 @@ class block:
    def __str__(self):
       head=str(self.head)+' ' if self.head is not None else ''
       tail=' '+str(self.tail) if self.tail is not None else ''
+      if hasattr(self.tail, 'indent'):
+         tail = tail[self.tail.indent:]
       if (self.indent is not None) and (self.indent > 0):
          indentStr = indentChar*self.indent
-         text=indentStr+'%s{\n' % head
+         text=indentStr+'%s{' % head
          lines=[]
          for item in self.code.elements:
             if hasattr(item, 'indent') and item.indent is None:
                item.indent = self.indent+self.innerIndent
             lines.append(str(item))
-         text+='\n'.join(lines)+'\n'
-         text+=indentStr+'}%s' % tail
+         if len(lines):
+            text+='\n'+'\n'.join(lines)+'\n'+indentStr
+         elif tail:
+            text += '\n'+indentStr
+         text+='}%s' % tail
       else:         
          text='%s{\n' % head
          lines=[]
