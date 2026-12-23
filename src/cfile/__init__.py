@@ -2,8 +2,6 @@ import logging
 import os
 import copy
 
-from setuptools.command.easy_install import only_strs
-
 indentChar = ' '  # globally set to space or tab
 
 # preprocessor
